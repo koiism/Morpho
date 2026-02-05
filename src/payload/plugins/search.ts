@@ -50,7 +50,6 @@ export const searchPlugin = [
       },
     },
     beforeSync: async ({ originalDoc, searchDoc }) => {
-      console.log('originalDoc', originalDoc?.creator)
       return {
         ...searchDoc,
         title: originalDoc?.name,

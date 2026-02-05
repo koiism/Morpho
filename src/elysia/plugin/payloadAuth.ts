@@ -7,7 +7,6 @@ export const payloadAuth = () =>
       const { headers } = request
       const payload = await getPayload()
       const { session, user } = (await payload.betterAuth.api.getSession({ headers })) || {}
-      console.log('Hello Elysia', session, user)
       return { session, user }
     })
     .decorate('getPayload', getPayload)

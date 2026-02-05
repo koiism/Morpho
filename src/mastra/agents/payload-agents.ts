@@ -57,14 +57,14 @@ const agentsConfig = [
   },
 ]
 
-console.log(agentsConfig)
-
 export const worldsAgent = new Agent({
-  name: agentsConfig[2].agentName,
-  instructions: agentsConfig[2].agentInstructions,
+  name: agentsConfig[0].agentName,
+  id: 'worldsAgent',
+  instructions: agentsConfig[0].agentInstructions,
   model: 'modelscope/Qwen/Qwen3-Coder-30B-A3B-Instruct',
   memory: new Memory({
     storage: new MongoDBStore({
+      id: 'worldAgent',
       url: process.env.MONGODB_URI!,
       dbName: process.env.MONGODB_DB_NAME!,
     }),

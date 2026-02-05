@@ -15,7 +15,6 @@ import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { AsyncSelect } from '@/components/ui/async-select'
 import { Label } from '@/components/ui/label'
-import { useWorldStore } from './store'
 
 interface WorldFormProps {
   initialData?: World | null
@@ -24,8 +23,8 @@ interface WorldFormProps {
 }
 
 export function WorldForm({ initialData, onSuccess, onCancel }: WorldFormProps) {
-  const t = useTranslations('WorldForm')
   const tCommon = useTranslations('Common')
+  const t = useTranslations('WorldForm')
 
   const [loading, setLoading] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
