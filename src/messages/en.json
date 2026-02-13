@@ -39,57 +39,57 @@
   },
   "Dashboard": {
     "nav": {
-      "dashboard": "Dashboard",
-      "myGames": "My Games",
-      "scripts": "Scripts",
-      "characters": "Characters",
-      "worlds": "Worlds",
-      "settings": "Settings"
+      "dashboard": "Stronghold",
+      "myGames": "Soul Resonances",
+      "scripts": "History Anchors",
+      "characters": "Subjects",
+      "worlds": "Multiverse",
+      "settings": "System Privileges"
     },
     "entry": {
-      "title": "Dashboard",
-      "subtitle": "Welcome back to your adventures.",
-      "newGame": "New Game",
-      "searchPlaceholder": "Search...",
+      "title": "Lord's Stronghold",
+      "subtitle": "Welcome back to higher dimension, Observer.",
+      "newGame": "New Era",
+      "searchPlaceholder": "Search Archives...",
       "stats": {
-        "activeGames": "Active Games",
-        "characters": "Characters",
-        "worldsCreated": "Worlds Created",
-        "playTime": "Play Time"
+        "activeGames": "Resonating",
+        "characters": "Subjects",
+        "worldsCreated": "Universes Observed",
+        "playTime": "Observation Time"
       },
       "tabs": {
-        "games": "Games",
-        "characters": "Characters",
-        "worlds": "Worlds",
-        "scripts": "Scripts"
+        "games": "Soul Resonances",
+        "characters": "Subjects",
+        "worlds": "Multiverse",
+        "scripts": "History Anchors"
       },
       "sections": {
-        "activeGames": "Active Games",
-        "archivedGames": "Archived Games"
+        "activeGames": "Active Resonances",
+        "archivedGames": "Archived History"
       },
       "actions": {
-        "play": "Play",
-        "edit": "Edit"
+        "play": "Connect",
+        "edit": "Refactor"
       }
     }
   },
   "WorldDetail": {
-    "selectPrompt": "Select a world to view details",
-    "createdOn": "Created on {date}",
-    "updatedOn": "Updated on {date}",
-    "rules": "World Rules",
-    "noRules": "No detailed rules description available.",
-    "mainAttributes": "Main Attributes",
-    "statusAttributes": "Status Attributes",
-    "noAttributes": "No attributes configured.",
-    "noStatus": "No status configured."
+    "selectPrompt": "Select a universal anchor to view details",
+    "createdOn": "Observed on {date}",
+    "updatedOn": "Interfered on {date}",
+    "rules": "Dimensional Laws",
+    "noRules": "No detailed laws described.",
+    "mainAttributes": "Gene Sequence",
+    "statusAttributes": "Status Modules",
+    "noAttributes": "No gene sequence configured.",
+    "noStatus": "No status modules configured."
   },
   "WorldList": {
-    "searchPlaceholder": "Search worlds...",
-    "noResults": "No related worlds found",
-    "prevPage": "Previous",
-    "nextPage": "Next",
-    "pageInfo": "Page {current} of {total}"
+    "searchPlaceholder": "Search Multiverse...",
+    "noResults": "No known universe found",
+    "prevPage": "Previous Era",
+    "nextPage": "Next Era",
+    "pageInfo": "Quadrant {current} / {total}"
   },
   "Common": {
     "save": "Save",

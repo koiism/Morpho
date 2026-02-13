@@ -12,9 +12,9 @@ import { getCollectionApi } from '@/lib/api/payload'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { AlertCircle, Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { AsyncSelect } from '@/components/ui/async-select'
 import { Label } from '@/components/ui/label'
+import { HUDFrame } from '@/components/ui/hud'
 
 interface WorldFormProps {
   initialData?: World | null
@@ -107,78 +107,72 @@ export function WorldForm({ initialData, onSuccess, onCancel }: WorldFormProps) 
   }
 
   return (
-    <div className="h-full flex flex-col bg-background/50">
-      <div className="flex items-center justify-between p-6 border-b bg-background">
+    <div className="h-full flex flex-col bg-transparent">
+      <div className="flex items-center justify-between p-6 border-b border-primary/20 bg-background/50 backdrop-blur-md">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight">
+          <h2 className="text-2xl font-bold tracking-widest font-tech uppercase text-primary drop-shadow-[0_0_5px_var(--primary)]">
             {initialData ? t('editTitle') : t('createTitle')}
           </h2>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-sm text-muted-foreground mt-1 font-mono tracking-tight">
             {initialData ? t('editSubtitle') : t('createSubtitle')}
           </p>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={onCancel} disabled={loading}>
+        <div className="flex gap-3">
+          <Button variant="outline" onClick={onCancel} disabled={loading} className="border-primary/50 rounded-none hover:bg-primary/20">
             {tCommon('cancel')}
           </Button>
-          <Button onClick={handleSubmit(onSubmit)} disabled={loading}>
+          <Button onClick={handleSubmit(onSubmit)} disabled={loading} className="rounded-none shadow-[0_0_10px_var(--primary)]">
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {tCommon('save')}
           </Button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6">
-        <div className="max-w-4xl mx-auto space-y-8">
+      <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
+        <div className="max-w-5xl mx-auto space-y-8 pb-12">
           {error && (
-            <Alert variant="destructive">
+            <Alert variant="destructive" className="bg-destructive/10 border-destructive/50">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Error</AlertTitle>
-              <AlertDescription>{error}</AlertDescription>
+              <AlertTitle className="font-tech uppercase">System Error</AlertTitle>
+              <AlertDescription className="font-mono">{error}</AlertDescription>
             </Alert>
           )}
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('basicInfo')}</CardTitle>
-              <CardDescription>{t('basicInfoDesc')}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
+          
+          <HUDFrame title={t('basicInfo')} corner="tl" className="bg-background/20">
+            <div className="space-y-6 pt-4">
               <div className="grid gap-2">
-                <Label htmlFor="name" className="text-base">
+                <Label htmlFor="name" className="text-base font-tech uppercase tracking-wide text-primary">
                   {t('nameLabel')} <span className="text-destructive">*</span>
                 </Label>
                 <Input
                   id="name"
                   {...register('name')}
                   placeholder={t('namePlaceholder')}
-                  className="max-w-md"
+                  className="max-w-md bg-background/30 border-primary/30 focus-visible:ring-primary/50 font-tech text-lg"
                 />
-                {errors.name && <p className="text-sm text-destructive">{t('nameRequired')}</p>}
+                {errors.name && <p className="text-sm text-destructive font-mono">{t('nameRequired')}</p>}
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="description" className="text-base">
+                <Label htmlFor="description" className="text-base font-tech uppercase tracking-wide text-primary">
                   {t('descriptionLabel')}
                 </Label>
                 <Textarea
                   id="description"
                   {...register('description')}
-                  className="min-h-[150px] font-mono text-sm"
+                  className="min-h-[150px] font-mono text-sm bg-background/30 border-primary/30 focus-visible:ring-primary/50"
                   placeholder={t('descPlaceholder')}
                 />
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </HUDFrame>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('gameSystem')}</CardTitle>
-              <CardDescription>{t('gameSystemDesc')}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <Label className="text-base">{t('mainAttributes')}</Label>
-                  <p className="text-sm text-muted-foreground mb-2">{t('mainAttributesDesc')}</p>
+          <HUDFrame title={t('gameSystem')} corner="br" className="bg-background/20">
+            <div className="space-y-8 pt-4">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-3 relative p-4 border border-dashed border-primary/20 bg-primary/5">
+                  <div className="absolute -top-3 left-4 px-2 bg-background/80 text-xs text-primary/70 font-mono">MODULE A</div>
+                  <Label className="text-base font-tech uppercase text-primary">{t('mainAttributes')}</Label>
+                  <p className="text-sm text-muted-foreground mb-2 font-mono text-xs">{t('mainAttributesDesc')}</p>
                   <Controller
                     control={control}
                     name="mainAttributes"
@@ -188,7 +182,7 @@ export function WorldForm({ initialData, onSuccess, onCancel }: WorldFormProps) 
                         renderOption={(option) => (
                           <div className="flex items-center gap-2">
                             <span>{option.emoji}</span>
-                            <span>{option.name}</span>
+                            <span className="font-tech">{option.name}</span>
                           </div>
                         )}
                         getOptionValue={(option) => option.id}
@@ -197,14 +191,16 @@ export function WorldForm({ initialData, onSuccess, onCancel }: WorldFormProps) 
                         onChange={field.onChange}
                         multiple
                         placeholder={t('selectMainAttributes')}
+                        className="bg-background/50 border-primary/30"
                       />
                     )}
                   />
                 </div>
 
-                <div className="space-y-3">
-                  <Label className="text-base">{t('statusAttributes')}</Label>
-                  <p className="text-sm text-muted-foreground mb-2">{t('statusAttributesDesc')}</p>
+                <div className="space-y-3 relative p-4 border border-dashed border-accent/20 bg-accent/5">
+                  <div className="absolute -top-3 left-4 px-2 bg-background/80 text-xs text-accent/70 font-mono">MODULE B</div>
+                  <Label className="text-base font-tech uppercase text-accent">{t('statusAttributes')}</Label>
+                  <p className="text-sm text-muted-foreground mb-2 font-mono text-xs">{t('statusAttributesDesc')}</p>
                   <Controller
                     control={control}
                     name="statusAttributes"
@@ -214,7 +210,7 @@ export function WorldForm({ initialData, onSuccess, onCancel }: WorldFormProps) 
                         renderOption={(option) => (
                           <div className="flex items-center gap-2">
                             <span>{option.emoji}</span>
-                            <span>{option.name}</span>
+                            <span className="font-tech">{option.name}</span>
                           </div>
                         )}
                         getOptionValue={(option) => option.id}
@@ -223,13 +219,14 @@ export function WorldForm({ initialData, onSuccess, onCancel }: WorldFormProps) 
                         onChange={field.onChange}
                         multiple
                         placeholder={t('selectStatusAttributes')}
+                        className="bg-background/50 border-accent/30"
                       />
                     )}
                   />
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </HUDFrame>
         </div>
       </div>
     </div>

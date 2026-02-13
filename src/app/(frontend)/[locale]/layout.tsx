@@ -3,7 +3,21 @@ import { getMessages } from 'next-intl/server'
 import { Providers } from '@/providers'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
+import { Cinzel, Rajdhani } from 'next/font/google'
 import '../styles.css'
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  variable: '--font-cinzel',
+  display: 'swap',
+})
+
+const rajdhani = Rajdhani({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-rajdhani',
+  display: 'swap',
+})
 
 export const metadata = {
   description: '一个跑团软件',
@@ -23,7 +37,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body>
+      <body className={`${cinzel.variable} ${rajdhani.variable} font-sans`}>
         <NextIntlClientProvider messages={messages}>
           <Providers>
             <main>{children}</main>

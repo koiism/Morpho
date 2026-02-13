@@ -39,57 +39,57 @@
   },
   "Dashboard": {
     "nav": {
-      "dashboard": "概览",
-      "myGames": "我的游戏",
-      "scripts": "剧本",
-      "characters": "角色",
-      "worlds": "世界",
-      "settings": "设置"
+      "dashboard": "据点",
+      "myGames": "灵魂共振",
+      "scripts": "历史锚点",
+      "characters": "受试者",
+      "worlds": "多维宇宙",
+      "settings": "系统权限"
     },
     "entry": {
-      "title": "仪表盘",
-      "subtitle": "欢迎回到你的冒险旅程。",
-      "newGame": "新建游戏",
-      "searchPlaceholder": "搜索...",
+      "title": "领主据点",
+      "subtitle": "欢迎回到高维空间，观测者。",
+      "newGame": "开启新纪元",
+      "searchPlaceholder": "检索档案...",
       "stats": {
-        "activeGames": "进行中游戏",
-        "characters": "角色数量",
-        "worldsCreated": "已创建世界",
-        "playTime": "游玩时长"
+        "activeGames": "共振中",
+        "characters": "受试者",
+        "worldsCreated": "观测宇宙",
+        "playTime": "观测时长"
       },
       "tabs": {
-        "games": "游戏",
-        "characters": "角色",
-        "worlds": "世界",
-        "scripts": "剧本"
+        "games": "灵魂共振",
+        "characters": "受试者",
+        "worlds": "多维宇宙",
+        "scripts": "历史锚点"
       },
       "sections": {
-        "activeGames": "进行中的游戏",
-        "archivedGames": "已归档的游戏"
+        "activeGames": "活跃共振",
+        "archivedGames": "封存历史"
       },
       "actions": {
-        "play": "开始",
-        "edit": "编辑"
+        "play": "接入",
+        "edit": "重构"
       }
     }
   },
   "WorldDetail": {
-    "selectPrompt": "请选择一个世界以查看详情",
-    "createdOn": "创建于 {date}",
-    "updatedOn": "更新于 {date}",
-    "rules": "世界法则",
+    "selectPrompt": "请选择一个宇宙锚点以查看详情",
+    "createdOn": "观测于 {date}",
+    "updatedOn": "干涉于 {date}",
+    "rules": "维度法则",
     "noRules": "暂无详细法则描述。",
-    "mainAttributes": "主属性体系",
-    "statusAttributes": "状态属性",
-    "noAttributes": "暂无主属性配置。",
-    "noStatus": "暂无状态属性配置。"
+    "mainAttributes": "基因序列",
+    "statusAttributes": "状态模组",
+    "noAttributes": "暂无基因序列配置。",
+    "noStatus": "暂无状态模组配置。"
   },
   "WorldList": {
-    "searchPlaceholder": "搜索世界...",
-    "noResults": "没有找到相关世界",
-    "prevPage": "上一页",
-    "nextPage": "下一页",
-    "pageInfo": "第 {current} 页 / 共 {total} 页"
+    "searchPlaceholder": "检索多维宇宙...",
+    "noResults": "未发现已知宇宙",
+    "prevPage": "上个纪元",
+    "nextPage": "下个纪元",
+    "pageInfo": "第 {current} 象限 / 共 {total} 象限"
   },
   "Common": {
     "save": "保存",
