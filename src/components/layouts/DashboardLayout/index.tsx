@@ -1,16 +1,11 @@
 'use client'
 
 import * as React from 'react'
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable'
-import { Sidebar } from './Sidebar'
 import { cn } from '@/lib/utils'
-import { LimelightNav } from '@/components/ui/shadcn-io/limelight-nav'
-import { usePathname, useRouter } from '@/i18n/routing'
-import { useNavItems } from './useNavItems'
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { Menu } from 'lucide-react'
-import { UserNav } from './UserNav'
-import { OverviewPanel, SearchListConfig } from './OverviewPanel'
+import { SystemHeader } from './SystemHeader'
+import { CommandDock } from './CommandDock'
+import { SearchListConfig } from './OverviewPanel'
+import { motion, AnimatePresence } from 'motion/react'
 
 export type { SearchListConfig }
 
@@ -25,115 +20,66 @@ export function DashboardLayout({
   enableOverviewPanel = false,
   overviewConfig,
 }: DashboardLayoutProps) {
-  const [isCollapsed, setIsCollapsed] = React.useState(false)
-  const pathname = usePathname()
-  const router = useRouter()
-  const items = useNavItems()
-
-  const activeIndex = React.useMemo(() => {
-    return items.findIndex((item) => {
-      if (item.href === '/') return pathname === '/'
-      return pathname?.startsWith(item.href)
-    })
-  }, [items, pathname])
-
-  const showOverview = enableOverviewPanel && !!overviewConfig
-
-  const mobileNavItems = React.useMemo(() => {
-    return items.map((item) => ({
-      id: item.id,
-      icon: <item.icon />,
-      label: item.title,
-      onClick: () => router.push(item.href),
-    }))
-  }, [items, router])
-
   return (
-    <div className="h-screen w-full bg-background overflow-hidden">
-      {/* Desktop Layout */}
-      <div className="hidden md:block h-full w-full">
-        <ResizablePanelGroup
-          direction="horizontal"
-          onLayout={(sizes: number[]) => {
-            if (sizes[0] < 10) {
-              setIsCollapsed(true)
-            } else {
-              setIsCollapsed(false)
-            }
-          }}
-          className="h-full w-full items-stretch"
+    <div className="relative h-screen w-full overflow-hidden bg-background text-foreground selection:bg-primary/30 selection:text-primary font-sans">
+      {/* 
+        ========================================
+        IMMERSIVE BACKGROUND LAYER 
+        ========================================
+      */}
+      <div className="absolute inset-0 z-[-10] bg-black">
+        {/* Starfield / Nebula Effect */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(var(--primary-rgb),0.1),_transparent_70%)] opacity-50" />
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
+        
+        {/* Moving Grid Floor */}
+        <div className="absolute bottom-0 left-0 right-0 h-[50vh] cyber-grid opacity-30 mask-image-gradient-to-t" 
+             style={{ maskImage: 'linear-gradient(to top, black, transparent)' }} />
+      </div>
+
+      {/* 
+        ========================================
+        HUD LAYOUT (Heads-Up Display)
+        ========================================
+      */}
+      
+      {/* Top System Bar */}
+      <SystemHeader />
+
+      {/* Main Viewport (The Content Window) */}
+      <main className="absolute inset-0 top-16 bottom-24 px-4 md:px-12 flex items-center justify-center z-10 perspective-1000">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9, rotateX: 10 }}
+          animate={{ opacity: 1, scale: 1, rotateX: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="relative w-full h-full max-w-7xl mx-auto"
         >
-          <ResizablePanel
-            defaultSize={15}
-            collapsedSize={4}
-            collapsible={true}
-            minSize={10}
-            maxSize={20}
-            onCollapse={() => setIsCollapsed(true)}
-            onExpand={() => setIsCollapsed(false)}
-            className={cn(
-              'flex flex-col border-r transition-[width] duration-300 ease-in-out',
-              isCollapsed && 'min-w-[50px] transition-all duration-300 ease-in-out',
-            )}
-          >
-            <Sidebar isCollapsed={isCollapsed} />
-          </ResizablePanel>
+          {/* Holographic Window Frame */}
+          <div className="absolute inset-0 border border-primary/20 bg-background/10 backdrop-blur-sm rounded-lg overflow-hidden shadow-2xl">
+             {/* Window Decorations */}
+             <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary" />
+             <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary" />
+             <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary" />
+             <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary" />
+             
+             {/* Content Scroll Area */}
+             <div className="h-full w-full overflow-y-auto custom-scrollbar p-6">
+               {children}
+             </div>
+          </div>
+        </motion.div>
+      </main>
 
-          <ResizableHandle withHandle />
+      {/* Bottom Command Dock */}
+      <CommandDock />
 
-          {showOverview && (
-            <>
-              <ResizablePanel defaultSize={20} minSize={15} maxSize={30}>
-                <div className="h-full w-full overflow-y-auto border-r bg-background/50 backdrop-blur-sm">
-                  <OverviewPanel config={overviewConfig!} />
-                </div>
-              </ResizablePanel>
-              <ResizableHandle withHandle />
-            </>
-          )}
-
-          <ResizablePanel defaultSize={showOverview ? 65 : 85} minSize={30}>
-            <div className="h-full w-full overflow-y-auto bg-background/50 backdrop-blur-sm">
-              {children}
-            </div>
-          </ResizablePanel>
-        </ResizablePanelGroup>
-      </div>
-
-      {/* Mobile Layout */}
-      <div className="flex md:hidden flex-col h-full w-full">
-        <header className="flex h-14 shrink-0 items-center justify-between border-b px-4 bg-background/50 backdrop-blur-sm">
-          {showOverview ? (
-            <>
-              <Sheet>
-                <SheetTrigger asChild>
-                  <button className="flex h-10 w-10 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground">
-                    <Menu className="h-5 w-5" />
-                    <span className="sr-only">Toggle Sidebar</span>
-                  </button>
-                </SheetTrigger>
-                <SheetContent side="left" className="p-0 w-[80%] max-w-[300px]">
-                  <OverviewPanel config={overviewConfig!} />
-                </SheetContent>
-              </Sheet>
-            </>
-          ) : (
-            <div />
-          )}
-
-          <UserNav />
-        </header>
-
-        <div className="flex-1 overflow-y-auto bg-background/50 backdrop-blur-sm">{children}</div>
-        <div className="shrink-0">
-          <LimelightNav
-            items={mobileNavItems}
-            activeIndex={activeIndex === -1 ? 0 : activeIndex}
-            className="w-full rounded-none border-t border-x-0 border-b-0 justify-between px-4"
-            iconContainerClassName="flex-1"
-          />
-        </div>
-      </div>
+      {/* 
+        ========================================
+        AMBIENT OVERLAYS
+        ========================================
+      */}
+      <div className="pointer-events-none absolute inset-0 z-50 holographic-overlay opacity-30" />
+      <div className="pointer-events-none absolute inset-0 z-50 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]" />
     </div>
   )
 }

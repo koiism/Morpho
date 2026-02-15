@@ -39,37 +39,37 @@
   },
   "Dashboard": {
     "nav": {
-      "dashboard": "概览",
-      "myGames": "我的游戏",
-      "scripts": "剧本",
-      "characters": "角色",
-      "worlds": "世界",
-      "settings": "设置"
+      "dashboard": "据点",
+      "myGames": "灵魂共振",
+      "scripts": "历史锚点",
+      "characters": "受试者",
+      "worlds": "多维宇宙",
+      "settings": "协议配置"
     },
     "entry": {
-      "title": "仪表盘",
-      "subtitle": "欢迎回到你的冒险旅程。",
-      "newGame": "新建游戏",
-      "searchPlaceholder": "搜索...",
+      "title": "据点",
+      "subtitle": "欢迎回来，领主。多维宇宙等待您的干预。",
+      "newGame": "启动共振",
+      "searchPlaceholder": "扫描数据库...",
       "stats": {
-        "activeGames": "进行中游戏",
-        "characters": "角色数量",
-        "worldsCreated": "已创建世界",
-        "playTime": "游玩时长"
+        "activeGames": "活跃共振",
+        "characters": "已编码受试者",
+        "worldsCreated": "已编织维度",
+        "playTime": "观测周期"
       },
       "tabs": {
-        "games": "游戏",
-        "characters": "角色",
-        "worlds": "世界",
-        "scripts": "剧本"
+        "games": "共振",
+        "characters": "受试者",
+        "worlds": "维度",
+        "scripts": "锚点"
       },
       "sections": {
-        "activeGames": "进行中的游戏",
-        "archivedGames": "已归档的游戏"
+        "activeGames": "活跃共振",
+        "archivedGames": "已归档编年史"
       },
       "actions": {
-        "play": "开始",
-        "edit": "编辑"
+        "play": "干预",
+        "edit": "基因编辑"
       }
     }
   },

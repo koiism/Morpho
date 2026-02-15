@@ -39,37 +39,37 @@
   },
   "Dashboard": {
     "nav": {
-      "dashboard": "Dashboard",
-      "myGames": "My Games",
-      "scripts": "Scripts",
-      "characters": "Characters",
-      "worlds": "Worlds",
-      "settings": "Settings"
+      "dashboard": "Stronghold",
+      "myGames": "Soul Resonances",
+      "scripts": "History Anchors",
+      "characters": "Subjects",
+      "worlds": "Multiverses",
+      "settings": "Protocol Config"
     },
     "entry": {
-      "title": "Dashboard",
-      "subtitle": "Welcome back to your adventures.",
-      "newGame": "New Game",
-      "searchPlaceholder": "Search...",
+      "title": "Stronghold",
+      "subtitle": "Welcome back, Lord. The Multiverse awaits your intervention.",
+      "newGame": "Initiate Resonance",
+      "searchPlaceholder": "Scan database...",
       "stats": {
-        "activeGames": "Active Games",
-        "characters": "Characters",
-        "worldsCreated": "Worlds Created",
-        "playTime": "Play Time"
+        "activeGames": "Active Resonances",
+        "characters": "Subjects Encoded",
+        "worldsCreated": "Dimensions Woven",
+        "playTime": "Cycle Duration"
       },
       "tabs": {
-        "games": "Games",
-        "characters": "Characters",
-        "worlds": "Worlds",
-        "scripts": "Scripts"
+        "games": "Resonances",
+        "characters": "Subjects",
+        "worlds": "Dimensions",
+        "scripts": "Anchors"
       },
       "sections": {
-        "activeGames": "Active Games",
-        "archivedGames": "Archived Games"
+        "activeGames": "Active Resonances",
+        "archivedGames": "Archived Chronicles"
       },
       "actions": {
-        "play": "Play",
-        "edit": "Edit"
+        "play": "Intervene",
+        "edit": "Modify Gene"
       }
     }
   },
