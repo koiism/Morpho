@@ -5,10 +5,13 @@ import { DashboardLayout } from '@/components/layouts/DashboardLayout'
 import { WorldListItem } from './WorldList'
 import { WorldDetail } from './WorldDetail'
 import { WorldForm } from './WorldForm'
+import { WorldGrid } from './WorldGrid'
 import { Search, World } from '@/payload-types'
 import { getMyWorldSearchList, getCollectionApi } from '@/lib/api/payload'
 import { useTranslations } from 'next-intl'
 import { useWorldStore } from './store'
+import { Button } from '@/components/ui/button'
+import { ChevronLeft } from 'lucide-react'
 
 export function DashboardWorld() {
   const {
@@ -81,21 +84,41 @@ export function DashboardWorld() {
     [fetcher, renderWorldItem, t, tCommon, startCreate],
   )
 
+  // Decide what to render based on state
+  const isGridView = !selectedWorldId && viewMode === 'detail'
+  
   return (
-    <DashboardLayout enableOverviewPanel={true} overviewConfig={overviewConfig}>
+    <DashboardLayout 
+      enableOverviewPanel={!isGridView} 
+      overviewConfig={overviewConfig}
+    >
       {viewMode === 'create' || viewMode === 'edit' ? (
         <WorldForm
           initialData={viewMode === 'edit' ? currentWorld : null}
           onSuccess={handleSuccess}
           onCancel={handleCancel}
         />
+      ) : selectedWorldId ? (
+        <div className="flex flex-col h-full">
+           <div className="mb-4">
+             <Button 
+               variant="ghost" 
+               className="gap-2 text-muted-foreground hover:text-primary pl-0"
+               onClick={() => selectWorld(null)}
+             >
+               <ChevronLeft className="h-4 w-4" />
+               Back to Archives
+             </Button>
+           </div>
+           <WorldDetail
+            worldId={selectedWorldId}
+            data={currentWorld}
+            onEditClick={startEdit}
+            onDeleteClick={handleDelete}
+          />
+        </div>
       ) : (
-        <WorldDetail
-          worldId={selectedWorldId}
-          data={currentWorld}
-          onEditClick={startEdit}
-          onDeleteClick={handleDelete}
-        />
+        <WorldGrid />
       )}
     </DashboardLayout>
   )
